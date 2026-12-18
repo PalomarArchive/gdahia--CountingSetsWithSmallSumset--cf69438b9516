@@ -42,7 +42,7 @@ lemma exists_sup_span_range_eq {K V : Type*} [DivisionRing K] [AddCommGroup V] [
     refine ⟨Fin.elim0, ?_⟩
     simp [eq_of_le_of_finrank_eq hLH hd]
   | succ d ih =>
-    obtain ⟨x, hxH, hxL⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne hLH (by rintro rfl; grind))
+    obtain ⟨x, hxH, hxL⟩ := exists_mem_notMem_of_lt (lt_of_le_of_ne hLH (by rintro rfl; grind))
     obtain ⟨u, hu⟩ := ih (L := L ⊔ span K {x}) (sup_le hLH (by simpa using hxH))
       (by rw [finrank_sup_span_singleton hxL]; grind)
     refine ⟨Fin.cons x u, ?_⟩

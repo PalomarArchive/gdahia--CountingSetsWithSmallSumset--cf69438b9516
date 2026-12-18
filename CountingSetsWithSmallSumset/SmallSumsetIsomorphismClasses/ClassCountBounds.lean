@@ -8,6 +8,7 @@ module
 public import CountingSetsWithSmallSumset.SmallSumsetIsomorphismClasses.CoreAndRepresentatives
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.SpecialFunctions.Log.Monotone
+import Mathlib.Data.Nat.Choose.Bounds
 
 /-!
 # The number of Freiman isomorphism classes of sets with small sumset
@@ -54,7 +55,7 @@ private lemma natCast_rpow_mul_rpow {t : ℕ} (ht : smallSumsetClassCountThresho
 
 private lemma natCast_pow_eq_exp {t : ℕ} (ht : smallSumsetClassCountThreshold ≤ t) (N : ℕ) :
     (t : ℝ) ^ N = exp (N * log t) := by
-  rw [exp_nat_mul, exp_log (natCast_pos ht)]
+  rw [exp_natCast_mul, exp_log (natCast_pos ht)]
 
 private lemma le_two_pow_rpow : (420000 : ℝ) ≤ ((2 : ℝ) ^ (9000 : ℕ)) ^ ((1 : ℝ) / 480) := by
   apply (pow_le_pow_iff_left₀ (by positivity) (by positivity) (by norm_num : (4 : ℕ) ≠ 0)).mp
@@ -85,7 +86,7 @@ private lemma log_natCast_le {t : ℕ} (ht : smallSumsetClassCountThreshold ≤ 
 private lemma cast_choose_le_pow {t m k : ℕ} (ht : 0 < t) (htm : t ≤ m) (hk : k ≤ t) :
     m.choose k ≤ (exp 1 * m / t) ^ t := by
   have ht₀ : (0 : ℝ) < t := mod_cast ht
-  rw [mul_div_assoc, mul_pow, ← exp_nat_mul, mul_one, mul_comm]
+  rw [mul_div_assoc, mul_pow, ← exp_natCast_mul, mul_one, mul_comm]
   apply (Nat.choose_le_pow_div k m).trans
   rw [← div_mul_cancel₀ ((m : ℝ) ^ k) (pow_pos ht₀ k).ne', mul_div_assoc, ← div_pow]
   exact mul_le_mul (pow_le_pow_right₀ ((one_le_div₀ ht₀).2 (mod_cast htm)) hk)
@@ -240,7 +241,7 @@ private lemma exp_one_pow_mul_exp_le {t m : ℕ} (ht : smallSumsetClassCountThre
           gcongr
           rw [← hmt, Nat.cast_add_one, add_div, div_self (by positivity), add_comm]
           exact add_one_le_exp _
-      _ = exp (t / m) := by rw [← exp_nat_mul]; ring_nf
+      _ = exp (t / m) := by rw [← exp_natCast_mul]; ring_nf
       _ ≤ exp (1 / 100 * (t : ℝ) ^ ((31 : ℝ) / 32)) := by
           gcongr
           rw [div_le_iff₀ (by positivity)]
