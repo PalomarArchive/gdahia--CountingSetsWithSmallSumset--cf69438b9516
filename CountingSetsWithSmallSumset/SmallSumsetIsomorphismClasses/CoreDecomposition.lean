@@ -149,12 +149,12 @@ private lemma exists_mul_card_unpopularNeighbors_le {A : Finset G} {t m Q : ℕ}
 elements of `A`. -/
 private def representationBlock (A : Finset G) (x : G)
     (r : increasingRestrictedRepresentationPairs A x) : Finset A :=
-  {⟨r.1.1, (mem_increasingRestrictedRepresentationPairs.mp r.2).1⟩,
-    ⟨r.1.2, (mem_increasingRestrictedRepresentationPairs.mp r.2).2.1⟩}
+  {⟨r.val.fst, (mem_increasingRestrictedRepresentationPairs.mp r.prop).left⟩,
+    ⟨r.val.snd, (mem_increasingRestrictedRepresentationPairs.mp r.prop).right.left⟩}
 
 private lemma card_representationBlock (A : Finset G) (x : G)
     (r : increasingRestrictedRepresentationPairs A x) : #(representationBlock A x r) = 2 := by
-  obtain ⟨-, -, hr, -⟩ := mem_increasingRestrictedRepresentationPairs.mp r.2
+  obtain ⟨-, -, hr, -⟩ := mem_increasingRestrictedRepresentationPairs.mp r.prop
   exact card_pair fun h ↦ ne_of_irrefl hr (congr_arg Subtype.val h)
 
 private lemma pairwise_disjoint_representationBlock (A : Finset G) (x : G) :

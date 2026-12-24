@@ -75,7 +75,7 @@ private lemma affineIndependent_cons_zero_single (r : ℕ) :
     AffineIndependent F (Fin.cons 0 fun j ↦ Pi.single j 1 : Fin (r + 1) → Fin r → F) := by
   rw [affineIndependent_iff_linearIndependent_vsub F _ 0]
   convert (Pi.linearIndependent_single_one (Fin r) F).comp
-    (fun i : {x : Fin (r + 1) // x ≠ 0} ↦ i.1.pred i.2)
+    (fun i : {x : Fin (r + 1) // x ≠ 0} ↦ i.val.pred i.prop)
     fun i j h ↦ by simpa [Subtype.ext_iff] using h
   rename_i i
   obtain ⟨_, hi⟩ := i

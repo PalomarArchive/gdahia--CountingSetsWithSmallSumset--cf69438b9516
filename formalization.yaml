@@ -90,7 +90,7 @@ automation:
         The first proofs of the results of Sections 3 and 4, written as part of the proof of
         Theorem 1.1 of Dense sets without large sumsets.
     - method: "agent"
-      models: ["Claude Opus 5.5"]
+      models: ["Claude Opus 5.5", "Claude Sonnet 5.6"]
       framework: "Claude Code"
       tool_setup: "Lean 4, Mathlib, shell, and the arXiv source of the paper."
       cost:
@@ -110,7 +110,8 @@ automation:
         questions about specific definitions, names and proofs. In them the maintainer asked for
         names closer to Green's terminology, for the removal of the results that the paper does not
         state, for shorter proofs that reuse Mathlib and SumOfSetsInSeveralDimensions, and for a
-        proof of Proposition 15 that draws its random core with setBernoulli.
+        proof of Proposition 15 that draws its random core with setBernoulli. A later session asked
+        to move the project to Lean v4.37.1 and to fix the issues and warnings.
   spend_usd: "not tracked"
   notes: >-
     The first proofs of Sections 3 and 4 were written by Codex agents in another repository. Claude
@@ -125,7 +126,8 @@ automation:
     dimension to SumOfSetsInSeveralDimensions, deduced Proposition 23 (ii) from a bound in terms of
     the Freiman dimension, and rewrote the proof of Proposition 15 with setBernoulli. The facts
     about independence that this proof needs are general lemmas, placed where they would go in
-    Mathlib. Every proof is checked by Lean.
+    Mathlib. After the move to Lean and Mathlib v4.37.1, it replaced the deprecated names and
+    syntax. Every proof is checked by Lean.
 
 fidelity:
   divergences: >-

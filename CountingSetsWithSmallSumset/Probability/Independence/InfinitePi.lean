@@ -63,7 +63,7 @@ lemma iIndepFun.restrict_of_pairwiseDisjoint {β : ι → Type*} {mβ : ∀ i, M
   rintro ⟨k, j⟩ ⟨l, j'⟩ (hjj' : (j : ι) = j')
   obtain rfl : k = l := by
     by_contra hkl
-    exact Set.disjoint_left.mp (ht hkl) j.2 (hjj' ▸ j'.2)
+    exact Set.disjoint_left.mp (ht hkl) j.prop (hjj' ▸ j'.prop)
   obtain rfl := Subtype.ext hjj'
   rfl
 

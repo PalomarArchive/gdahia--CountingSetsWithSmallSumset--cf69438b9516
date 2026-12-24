@@ -39,14 +39,19 @@ open Finset
 noncomputable section
 
 /-- An explicit threshold above which the small-sumset class estimates apply. -/
-irreducible_def smallSumsetClassCountThreshold : ℕ :=
+@[irreducible, no_expose] def smallSumsetClassCountThreshold : ℕ :=
   2 ^ (9000 : ℕ)
+
+/-- The threshold `smallSumsetClassCountThreshold` is `2 ^ 9000`. -/
+lemma smallSumsetClassCountThreshold_def : smallSumsetClassCountThreshold = 2 ^ (9000 : ℕ) := by
+  unfold smallSumsetClassCountThreshold
+  rfl
 
 /-- The threshold `smallSumsetClassCountThreshold` is at least `2 ^ 200`. -/
 lemma two_pow_200_le_smallSumsetClassCountThreshold :
     2 ^ (200 : ℕ) ≤ smallSumsetClassCountThreshold := by
   rw [smallSumsetClassCountThreshold_def]
-  exact pow_le_pow_right' (by norm_num) (by norm_num)
+  exact pow_le_pow_right (by norm_num) (by norm_num)
 
 /-- The threshold `smallSumsetClassCountThreshold` is positive. -/
 lemma smallSumsetClassCountThreshold_pos :
@@ -184,7 +189,7 @@ private lemma one_sub_coreSamplingRate_sq_pow_le {t : ℕ}
   rw [Real.rpow_def_of_pos (mod_cast ht_pos)]
   apply (pow_le_pow_left₀ (by nlinarith [coreSamplingRate_pos ht, coreSamplingRate_lt_one ht])
     (Real.one_sub_le_exp_neg _) _).trans
-  rw [← Real.exp_nat_mul, Real.exp_le_exp]
+  rw [← Real.exp_natCast_mul, Real.exp_le_exp]
   linarith [mul_le_mul_of_nonneg_left (rpow_one_fifth_div_six_le_popularSumThreshold_div_two ht)
       (sq_nonneg (coreSamplingRate t)),
     four_fifths_mul_log_le_rpow_one_fifteenth_div_six ht,

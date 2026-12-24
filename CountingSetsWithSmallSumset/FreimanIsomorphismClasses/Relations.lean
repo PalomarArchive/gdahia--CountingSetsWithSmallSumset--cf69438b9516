@@ -67,7 +67,7 @@ private lemma exists_eq_map_univ {s t : ℕ} {a : Fin t → G} {u : Multiset G}
     ∃ p : Fin s → Fin t, u = univ.val.map fun i ↦ a (p i) := by
   obtain rfl : u.toList.length = s := (Multiset.length_toList u).trans hcard
   choose p hp using fun i : Fin u.toList.length ↦
-    hu u.toList[i.1] (Multiset.mem_toList.mp (List.getElem_mem i.2))
+    hu u.toList[i.val] (Multiset.mem_toList.mp (List.getElem_mem i.isLt))
   refine ⟨p, ?_⟩
   rw [Fin.univ_val_map]
   simp only [hp, List.ofFn_getElem, Multiset.coe_toList]
